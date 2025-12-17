@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Taxi Tariff | Urban Wolf</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f8f9fa;
+    }
+    .page-title {
+      background: linear-gradient(135deg, #0d6efd, #6610f2);
+      color: #fff;
+      padding: 50px 0;
+      text-align: center;
+    }
+    .table thead {
+      background-color: #0d6efd;
+      color: #fff;
+    }
+    .section-title {
+      border-left: 5px solid #0d6efd;
+      padding-left: 10px;
+      margin-bottom: 20px;
+    }
+
+    /* Floating Buttons */
+    .whatsapp-float,
+    .phone-float {
+      position: fixed;
+      bottom: 20px;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      color: #fff;
+      z-index: 9999;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      animation: pulse 1.8s infinite;
+    }
+
+    .whatsapp-float {
+      left: 20px;
+      background-color: #25D366;
+    }
+
+    .phone-float {
+      right: 20px;
+      background-color: #0d6efd;
+    }
+
+    .whatsapp-float:hover,
+    .phone-float:hover {
+      transform: scale(1.15);
+      transition: 0.3s;
+      color: #fff;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(0,0,0,0.4); }
+      70% { box-shadow: 0 0 0 15px rgba(0,0,0,0); }
+      100% { box-shadow: 0 0 0 0 rgba(0,0,0,0); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Page Header -->
+<section class="page-title" style="background-color: yellow; color: white; padding: 20px 0;">
+  <div class="container">
+    <h1 class="fw-bold">Urban Wolf Tariff Details</h1>
+    <p class="mb-0">Transparent Pricing • No Hidden Charges</p>
+  </div>
+</section>
+
+
+
+<div class="container my-5">
+
+  <!-- ONE WAY -->
+  <h3 class="section-title">🚕 One Way Taxi</h3>
+  <div class="table-responsive mb-5">
+    <table class="table table-bordered table-striped text-center align-middle">
+      <thead>
+        <tr>
+          <th>Vehicle Type</th>
+          <th>Rate / Km (₹)</th>
+          <th>Driver Bata (₹)</th>
+          <th>Minimum Coverage</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Sedan</td><td>14</td><td>400</td><td>130 Km</td></tr>
+        <tr><td>SUV</td><td>19</td><td>400</td><td>130 Km</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ROUND TRIP -->
+  <h3 class="section-title">🔁 Round Trip Taxi</h3>
+  <div class="table-responsive mb-5">
+    <table class="table table-bordered table-striped text-center align-middle">
+      <thead>
+        <tr>
+          <th>Vehicle Type</th>
+          <th>Rate / Km (₹)</th>
+          <th>Driver Bata (₹ / day)</th>
+          <th>Minimum Km / Day</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Sedan</td><td>13</td><td>400</td><td>250 Km</td></tr>
+        <tr><td>SUV</td><td>18</td><td>400</td><td>250 Km</td></tr>
+        <tr><td>Innova / Ertiga</td><td>19</td><td>500</td><td>250 Km</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- OUTSTATION -->
+  <h3 class="section-title">🌍 Outstation Taxi Services</h3>
+  <div class="table-responsive mb-5">
+    <table class="table table-bordered table-striped text-center align-middle">
+      <thead>
+        <tr>
+          <th>Vehicle Type</th>
+          <th>Rate / Km (₹)</th>
+          <th>Driver Bata</th>
+          <th>One Day Coverage</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Sedan</td><td>13</td><td>₹400 (Up to 400 Km)</td><td>₹3,850</td></tr>
+        <tr><td>SUV</td><td>18</td><td>₹400 (Up to 400 Km)</td><td>₹5,100</td></tr>
+        <tr><td>Innova / Ertiga / Marazzo</td><td>19</td><td>₹400 (Up to 400 Km)</td><td>₹5,350</td></tr>
+        <tr><td>Innova Crysta</td><td>22</td><td>₹400 (Up to 400 Km)</td><td>₹6,100</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- LOCAL -->
+  <h3 class="section-title">🏙️ Local Tariff (Up & Down)</h3>
+  <div class="table-responsive">
+    <table class="table table-bordered table-striped text-center align-middle">
+      <thead>
+        <tr>
+          <th>Hours</th>
+          <th>Kms</th>
+          <th>Indica (₹)</th>
+          <th>Swift / Zest (₹)</th>
+          <th>Tavera (₹)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1 Hr</td><td>10</td><td>200</td><td>390</td><td>560</td></tr>
+        <tr><td>2 Hr</td><td>20</td><td>370</td><td>580</td><td>820</td></tr>
+        <tr><td>4 Hr</td><td>40</td><td>710</td><td>960</td><td>1340</td></tr>
+        <tr><td>8 Hr</td><td>80</td><td>1390</td><td>1720</td><td>2380</td></tr>
+        <tr><td>12 Hr</td><td>120</td><td>2070</td><td>2480</td><td>3420</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert alert-warning mt-4">
+    <strong>Note:</strong> Toll, parking & state permit charges are extra.
+    Driver bata applicable for round trip & outstation.
+  </div>
+</div>
+
+<!-- Floating WhatsApp -->
+<a href="https://wa.me/9751324319?text=Hi%20I%20want%20to%20know%20about%20taxi%20tariff"
+   class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Floating Phone -->
+<a href="tel:+919753124319"
+   class="phone-float" title="Call Now">
+  <i class="fas fa-phone"></i>
+</a>
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center py-3">
+  © 2026 Urban Wolf Taxi | Safe • Reliable • Affordable 🚕<br>
+  <small>Designed by @sudharsanwebcreatives</small>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

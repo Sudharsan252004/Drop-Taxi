@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | Urban Wolf Taxi</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<!-- AOS -->
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<style>
+body{
+  font-family:'Poppins',sans-serif;
+}
+
+/* NAVBAR */
+.navbar{
+  background:rgba(0,0,0,0.35)!important;
+  backdrop-filter:blur(12px);
+}
+
+/* HERO */
+.hero{
+  min-height:75vh;
+  display:flex;
+  align-items:center;
+  padding:100px 20px 80px;
+  background:
+    radial-gradient(circle at top left,#0d6efd55,transparent 40%),
+    radial-gradient(circle at bottom right,#25D36655,transparent 40%),
+    url('images/about-banner.jpg') center/cover no-repeat;
+}
+
+.hero-text{
+  max-width:600px;
+  padding:45px;
+  border-radius:25px;
+  background:rgba(255,255,255,0.25);
+  backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,0.35);
+}
+.hero-text h1{
+  font-size:3rem;
+  font-weight:700;
+}
+.hero-text p{
+  font-size:1.2rem;
+}
+.hero-text .btn{
+  background:rgba(255,255,255,0.9);
+  color:#0d6efd;
+  border-radius:50px;
+  padding:12px 35px;
+  font-weight:600;
+  transition:.3s;
+}
+.hero-text .btn:hover{
+  transform:scale(1.1);
+}
+
+/* ABOUT */
+.about-section{
+  padding:90px 20px;
+}
+.about-card{
+  background:rgba(255,255,255,0.25);
+  backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,0.35);
+  border-radius:25px;
+  padding:35px;
+  transition:.4s;
+}
+.about-card:hover{
+  transform:translateY(-10px) scale(1.02);
+}
+.about-card i{
+  font-size:40px;
+  margin-bottom:15px;
+}
+
+/* STATS */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:25px;
+  padding:80px 20px;
+}
+.stat{
+  text-align:center;
+  padding:35px;
+  border-radius:22px;
+  background:rgba(255,255,255,0.25);
+  backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,0.35);
+}
+.stat h2{
+  font-size:2.8rem;
+  transition:.3s;
+}
+.stat:hover h2{
+  transform:scale(1.2);
+}
+
+/* CTA */
+.cta{
+  margin:80px 20px;
+  border-radius:30px;
+  padding:80px 20px;
+  text-align:center;
+  background:rgba(255,255,255,0.25);
+  backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,0.35);
+}
+.cta .btn{
+  background:rgba(255,255,255,0.95);
+  color:#0d6efd;
+  border-radius:50px;
+  padding:15px 45px;
+  font-size:1.2rem;
+}
+
+/* FLOAT BUTTONS */
+.whatsapp-float,.phone-float{
+  position:fixed;
+  bottom:20px;
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:28px;
+  color:#fff;
+  z-index:9999;
+  animation:float 3s ease-in-out infinite;
+}
+.whatsapp-float{left:20px;background:#25D366;}
+.phone-float{right:20px;background:#0d6efd;}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">🚕 Urban Wolf</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto gap-3">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="#">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-text" data-aos="fade-right">
+      <h1>About Urban Wolf</h1>
+      <p>Safe • Reliable • Affordable Travel Partner</p>
+      <a href="productreg.html" class="btn">Book Your Ride</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section container">
+  <div class="row g-4 text-center">
+    <div class="col-md-4" data-aos="fade-up">
+      <div class="about-card">
+        <i class="fas fa-shield-alt"></i>
+        <h4>Safe Travel</h4>
+        <p>Verified drivers & well-maintained vehicles.</p>
+      </div>
+    </div>
+    <div class="col-md-4" data-aos="fade-up" data-aos-delay="150">
+      <div class="about-card">
+        <i class="fas fa-clock"></i>
+        <h4>On-Time Pickup</h4>
+        <p>Punctual service with real-time coordination.</p>
+      </div>
+    </div>
+    <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+      <div class="about-card">
+        <i class="fas fa-rupee-sign"></i>
+        <h4>Best Pricing</h4>
+        <p>Transparent fare system, no hidden charges.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats container">
+  <div class="stat" data-aos="zoom-in">
+    <h2>10+</h2><p>Years Experience</p>
+  </div>
+  <div class="stat" data-aos="zoom-in" data-aos-delay="150">
+    <h2>5000+</h2><p>Happy Customers</p>
+  </div>
+  <div class="stat" data-aos="zoom-in" data-aos-delay="300">
+    <h2>24/7</h2><p>Service Support</p>
+  </div>
+  <div class="stat" data-aos="zoom-in" data-aos-delay="450">
+    <h2>100%</h2><p>Customer Satisfaction</p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" data-aos="fade-up">
+  <h2>Ready to Book Your Ride?</h2>
+  <p>Experience safe and comfortable travel with One Way Drop Taxi.</p>
+  <a href="productreg.html" class="btn">Book Now</a>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-dark text-white text-center p-4">
+  <p class="mb-1">© 2026 Urban Wolf Taxi. All Rights Reserved.</p>
+  <small>Serving Namakkal & all over Tamil Nadu 🚕</small><br>
+  <small>Designed by @sudharsanwebcreatives</small>
+</footer>
+
+<!-- FLOATING -->
+<a href="https://wa.me/9751324319" class="whatsapp-float"><i class="fab fa-whatsapp"></i></a>
+<a href="tel:+919751324319" class="phone-float"><i class="fas fa-phone"></i></a>
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({
+  duration:1000,
+  once:true
+});
+</script>
+
+</body>
+</html>
+  

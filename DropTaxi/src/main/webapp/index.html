@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One Way Drop Taxi</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+   .hero {
+  background: 
+    linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)),
+    url('images/Timages2.jpg') center center / cover no-repeat;
+  
+  min-height: 100vh;   /* FULL PAGE */
+  width: 100%;
+  
+  color: #fff;
+  display: flex;
+  align-items: center;
+}
+
+    .hero h1 span {
+      color: #ffc107;
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      transition: 0.3s;
+    }
+.contact-card-modern {
+  background: linear-gradient(135deg, #007bff, #00c6ff);
+  transition: transform 0.4s, box-shadow 0.4s;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.contact-card-modern .icon-wrapper {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+}
+
+.contact-card-modern i {
+  transition: transform 0.4s, color 0.4s;
+}
+
+.contact-card-modern h5, 
+.contact-card-modern p {
+  position: relative;
+  z-index: 2;
+}
+
+/* Background animated effect */
+.contact-card-modern .bg-effect {
+  position: absolute;
+  width: 120%;
+  height: 120%;
+  top: -10%;
+  left: -10%;
+  background: rgba(255,255,255,0.15);
+  transform: rotate(45deg) scale(0);
+  transition: transform 0.5s;
+  z-index: 1;
+  border-radius: 20px;
+}
+
+/* Hover Effect */
+.contact-card-modern:hover {
+  transform: translateY(-15px) scale(1.05);
+  box-shadow: 0 20px 35px rgba(0,0,0,0.3);
+}
+
+.contact-card-modern:hover i {
+  transform: scale(1.4) rotate(-10deg);
+  color: #fff;
+}
+
+.contact-card-modern:hover .bg-effect {
+  transform: rotate(45deg) scale(1.5);
+}
+
+/* Different gradient for WhatsApp */
+.col-md-4:nth-child(2) .contact-card-modern {
+  background: linear-gradient(135deg, #25D366, #128C7E);
+}
+
+/* Mobile adjustments */
+@media(max-width: 767px) {
+  .contact-card-modern {
+    transform: none !important;
+    margin-bottom: 20px;
+  }
+}
+.cities-section{
+      padding:70px 0;
+    }
+
+    .cities-title{
+      font-size:32px;
+      font-weight:700;
+      margin-bottom:50px;
+    }
+
+    .city-card{
+      background:#111;
+      border-radius:18px;
+      overflow:hidden;
+      transition:0.4s;
+      box-shadow:0 10px 30px rgba(0,0,0,0.6);
+    }
+
+    .city-card img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+      transition:0.5s;
+    }
+
+    .city-card:hover img{
+      transform:scale(1.08);
+    }
+
+    .city-name{
+      text-align:center;
+      padding:18px;
+      font-size:22px;
+      font-weight:700;
+      letter-spacing:1px;
+      color: #fff;
+    }
+
+    .city-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 15px 40px rgba(255,165,0,0.25);
+    }
+
+    /* Floating Buttons */
+    .call-btn{
+      position:fixed;
+      bottom:20px;
+      left:20px;
+      background:#ffc107;
+      color:#000;
+      width:60px;
+      height:60px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:26px;
+      z-index:999;
+    }
+
+    .whatsapp-btn{
+      position:fixed;
+      bottom:20px;
+      right:20px;
+      background:#25D366;
+      color:#fff;
+      width:60px;
+      height:60px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:30px;
+      z-index:999;
+    }
+ .blue-glass-btn{
+  padding:12px 38px;
+  border-radius:35px;
+  font-weight:600;
+  text-decoration:none;
+  color:#0a3d91;
+  background:rgba(255,255,255,0.6);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(42,109,244,0.4);
+  transition:all 0.3s ease;
+}
+
+.blue-glass-btn:hover{
+  background:#2a6df4;
+  color:#fff;
+  box-shadow:0 10px 25px rgba(42,109,244,0.4);
+}
+
+/* ===== MODERN NAVBAR ===== */
+.custom-navbar {
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(12px);
+  padding: 14px 0;
+  transition: all 0.4s ease;
+}
+
+.custom-navbar.scrolled {
+  background: #000;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+}
+
+/* Brand */
+.navbar-brand {
+  font-size: 22px;
+  color: #fff !important;
+}
+
+.navbar-brand span {
+  color: #ffc107;
+}
+
+/* Nav links */
+.custom-navbar .nav-link {
+  color: #fff !important;
+  font-weight: 500;
+  position: relative;
+  padding: 6px 0;
+  transition: color 0.3s ease;
+}
+
+/* Underline animation */
+.custom-navbar .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 3px;
+  background: #ffc107;
+  transition: width 0.35s ease;
+  border-radius: 5px;
+}
+
+.custom-navbar .nav-link:hover::after,
+.custom-navbar .nav-link.active::after {
+  width: 100%;
+}
+
+.custom-navbar .nav-link:hover {
+  color: #ffc107 !important;
+}
+
+/* Book Button */
+.book-btn {
+  background: linear-gradient(135deg, #ffc107, #ff9800);
+  color: #000;
+  padding: 10px 26px;
+  border-radius: 30px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.book-btn:hover {
+  background: #fff;
+  color: #000;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(255,193,7,0.5);
+}
+
+/* Mobile */
+@media(max-width: 991px) {
+  .custom-navbar {
+    background: #000;
+  }
+  .book-btn {
+    margin-top: 12px;
+  }
+}
+
+
+    footer a {
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">
+      <img src="images/logo1.jpg"  alt="">
+    </a>
+     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-3">
+       <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#reviews">Reviews</a></li>
+        <li class="nav-item">
+          <a href="productreg.html" class="btn book-btn ms-lg-3">
+            Contact
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="container text-center">
+    <h1 class="display-4 fw-bold">URBAN Wolf<span> Taxi</span></h1>
+    <p class="fs-4 mt-3">One Way • One Fare • Zero Worries</p>
+    <a href="productreg.html" class="btn btn-warning btn-lg mt-4">Book Your Ride</a>
+  </div>
+</section>
+
+<!-- About -->
+<section class="py-5" id="about">
+  <div class="container">
+    <div class="row align-items-center">
+      
+      <!-- Text Column -->
+      <div class="col-lg-6 order-1 order-lg-1">
+        <h2 class="fw-bold mb-3">About Us</h2>
+        <p>
+          We are your trusted one-way and round-trip taxi service in Namakkal and beyond.
+          Our mission is to provide safe, comfortable, and affordable rides with professional drivers.
+        </p>
+        <p>
+          Whether it's airport transfer, city travel, or long-distance journeys, we ensure punctuality and peace of mind.
+        </p>
+
+        <a href="about.html" class="btn btn-outline-primary mt-3 px-4">
+          Explore More <i class="fas fa-arrow-right ms-2"></i>
+        </a>
+      </div>
+
+      <!-- Image Column -->
+      <div class="col-lg-6 order-2 order-lg-2 text-center mt-4 mt-lg-0">
+        <img src="images/Timages1.jpg"
+             class="img-fluid rounded shadow"
+             alt="About Taxi">
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- Services -->
+<!-- Services -->
+<section class="py-5 bg-light" id="services">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-5">Our Services</h2>
+    <div class="row g-4">
+
+      <!-- Local Taxi -->
+      <div class="col-md-4">
+        <div class="card service-card shadow h-100 text-center">
+          <div class="card-body">
+            <i class="fas fa-city fa-3x text-primary mb-3"></i>
+            <h5 class="fw-bold">Local Taxi</h5>
+            <p>
+              City travel, shopping, office work, hospital visits and
+              daily local rides.
+            </p>
+            <p><strong>Affordable Local Rates</strong></p>
+            <a href="familyreg.html" class="btn btn-primary w-100">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- One Way Taxi -->
+      <div class="col-md-4">
+        <div class="card service-card shadow h-100 text-center">
+          <div class="card-body">
+            <i class="fas fa-route fa-3x text-success mb-3"></i>
+            <h5 class="fw-bold">One Way Taxi</h5>
+            <p>
+              Pay only for one side travel. Best for outstation drops
+              and airport transfers.
+            </p>
+            <p><strong>One Way • One Fare</strong></p>
+            <a href="familyreg.html" class="btn btn-primary w-100">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Round Trip Taxi -->
+      <div class="col-md-4">
+        <div class="card service-card shadow h-100 text-center">
+          <div class="card-body">
+            <i class="fas fa-sync-alt fa-3x text-warning mb-3"></i>
+            <h5 class="fw-bold">Round Trip Taxi</h5>
+            <p>
+              Perfect for family trips, tours and return journeys
+              with flexible timing.
+            </p>
+            <p><strong>Best for Long Trips</strong></p>
+            <a href="familyreg.html" class="btn btn-primary w-100">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Outstation Taxi -->
+<div class="col-md-4 col-lg-3">
+  <div class="card service-card shadow h-100 text-center">
+    <div class="card-body">
+      <i class="fas fa-road fa-3x text-danger mb-3"></i>
+      <h5 class="fw-bold">Outstation Taxi</h5>
+      <p>
+        Comfortable long-distance travel to all major cities and towns.
+        One way & round trip available.
+      </p>
+      <p><strong>Best Price / Km</strong></p>
+      <a href="familyreg.html" class="btn btn-primary w-100">Book Now</a>
+    </div>
+  </div>
+</div>
+
+
+    </div>
+  </div>
+</section>
+
+<section class="cities-section">
+  <div class="container">
+    <h2 class="cities-title text-center">
+      We provide drop taxi service in the below cities
+    </h2>
+
+    <div class="row g-4">
+
+      <div class="col-md-4">
+        <div class="city-card">
+          <img src="images/ariyalur.jpeg" alt="">
+          <div class="city-name">ARIYALUR</div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="city-card">
+          <img src="images/chengapattu.jpg" alt="">
+          <div class="city-name">CHENGALPATTU</div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="city-card">
+          <img src="images/chennai.jpeg" alt="">
+          <div class="city-name">CHENNAI</div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="city-card">
+          <img src="images/cbe.jpeg" alt="">
+          <div class="city-name">COIMBATORE</div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="city-card">
+          <img src="images/cudalore.jpeg" alt="">
+          <div class="city-name">CUDDALORE</div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="city-card">
+          <img src="images/dharmapuri.jpeg" alt="">
+          <div class="city-name">DHARMAPURI</div>
+        </div>
+      </div>
+
+    </div>
+   <div class="text-center mt-5">
+  <a href="collge.html" class="view-more-btn blue-glass-btn">
+    View More
+  </a>
+</div>
+
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section class="py-5 bg-light" id="contact-info">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-5">Contact Us</h2>
+    <div class="row justify-content-center g-4">
+      <!-- Call -->
+      <div class="col-md-4">
+        <a href="tel:+911234567890" class="text-decoration-none">
+          <div class="contact-card-modern position-relative overflow-hidden rounded-4 text-white text-center p-5 shadow" style="background: linear-gradient(135deg, #007bff, #00c6ff);">
+            <div class="icon-wrapper mb-3"><i class="fas fa-phone fa-3x"></i></div>
+            <h5 class="fw-bold mb-2">Call Us</h5>
+            <p class="mb-0">+91 9751324319</p>
+            <div class="bg-effect"></div>
+          </div>
+        </a>
+      </div>
+      <!-- WhatsApp -->
+      <div class="col-md-4">
+        <a href="https://wa.me/919751324319?text=Hi%20I%20want%20to%20book%20a%20Drop%20Taxi" target="_blank" class="text-decoration-none">
+          <div class="contact-card-modern position-relative overflow-hidden rounded-4 text-white text-center p-5 shadow" style="background: linear-gradient(135deg, #25D366, #128C7E);">
+            <div class="icon-wrapper mb-3"><i class="fab fa-whatsapp fa-3x"></i></div>
+            <h5 class="fw-bold mb-2">WhatsApp</h5>
+            <p class="mb-0">+91 9751324319</p>
+            <div class="bg-effect"></div>
+          </div>
+        </a>
+      </div>
+      <!-- Email -->
+     <div class="col-md-4">
+  <a href="mailto:saravanansharmi3396@gmail.com,"
+     class="text-decoration-none">
+    
+    <div class="contact-card-modern position-relative overflow-hidden rounded-4 text-white text-center p-5 shadow"
+         style="background: linear-gradient(135deg, #6a11cb, #2575fc);">
+
+      <div class="icon-wrapper mb-3">
+        <i class="fas fa-envelope fa-3x"></i>
+      </div>
+
+      <h5 class="fw-bold mb-2">Email Us</h5>
+      <p class="mb-0">saravanansharmi3396@gmail.com</p>
+
+      <div class="bg-effect"></div>
+    </div>
+  </a>
+</div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- Reviews -->
+<!-- Reviews Carousel -->
+<!-- Reviews Carousel -->
+<section class="py-5 bg-light" id="reviews">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-5">Happy Customers &#128515; &#127881;</h2>
+
+    <div id="reviewsCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+      <div class="carousel-inner">
+
+        <!-- Review 1 -->
+        <div class="carousel-item active">
+          <div style="border: 2px solid #ffc107; border-radius: 15px; padding: 30px 20px; background-color: #fff; 
+                      box-shadow: 0 8px 20px rgba(0,0,0,0.1); text-align:center; transition: transform 0.3s, box-shadow 0.3s;">
+            <p style="font-size: 1.1rem; color: #333; font-style: italic; margin-bottom:10px;">
+              "Very punctual and clean cars. Best drop taxi service!"
+            </p>
+            <h6 style="color: #ffc107; font-weight: 600;">– Kumar</h6>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="carousel-item">
+          <div style="border: 2px solid #ffc107; border-radius: 15px; padding: 30px 20px; background-color: #fff; 
+                      box-shadow: 0 8px 20px rgba(0,0,0,0.1); text-align:center; transition: transform 0.3s, box-shadow 0.3s;">
+            <p style="font-size: 1.1rem; color: #333; font-style: italic; margin-bottom:10px;">
+              "Affordable price and friendly drivers. Highly recommended."
+            </p>
+            <h6 style="color: #ffc107; font-weight: 600;">– Shilpa</h6>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="carousel-item">
+          <div style="border: 2px solid #ffc107; border-radius: 15px; padding: 30px 20px; background-color: #fff; 
+                      box-shadow: 0 8px 20px rgba(0,0,0,0.1); text-align:center; transition: transform 0.3s, box-shadow 0.3s;">
+            <p style="font-size: 1.1rem; color: #333; font-style: italic; margin-bottom:10px;">
+              "Booked for airport drop. Smooth and stress-free ride."
+            </p>
+            <h6 style="color: #ffc107; font-weight: 600;">– Ramesh</h6>
+          </div>
+        </div>
+
+        <!-- Review 4 -->
+        <div class="carousel-item">
+          <div style="border: 2px solid #ffc107; border-radius: 15px; padding: 30px 20px; background-color: #fff; 
+                      box-shadow: 0 8px 20px rgba(0,0,0,0.1); text-align:center; transition: transform 0.3s, box-shadow 0.3s;">
+            <p style="font-size: 1.1rem; color: #333; font-style: italic; margin-bottom:10px;">
+              "Great service for long-distance trips. Comfortable cars."
+            </p>
+            <h6 style="color: #ffc107; font-weight: 600;">– Priya</h6>
+          </div>
+        </div>
+
+        <!-- Review 5 -->
+        <div class="carousel-item">
+          <div style="border: 2px solid #ffc107; border-radius: 15px; padding: 30px 20px; background-color: #fff; 
+                      box-shadow: 0 8px 20px rgba(0,0,0,0.1); text-align:center; transition: transform 0.3s, box-shadow 0.3s;">
+            <p style="font-size: 1.1rem; color: #333; font-style: italic; margin-bottom:10px;">
+              "Professional drivers and timely service. Loved it!"
+            </p>
+            <h6 style="color: #ffc107; font-weight: 600;">– Arjun</h6>
+          </div>
+        </div>
+
+        <!-- Review 6 -->
+        <div class="carousel-item">
+          <div style="border: 2px solid #ffc107; border-radius: 15px; padding: 30px 20px; background-color: #fff; 
+                      box-shadow: 0 8px 20px rgba(0,0,0,0.1); text-align:center; transition: transform 0.3s, box-shadow 0.3s;">
+            <p style="font-size: 1.1rem; color: #333; font-style: italic; margin-bottom:10px;">
+              "Clean cars, friendly staff, hassle-free booking."
+            </p>
+            <h6 style="color: #ffc107; font-weight: 600;">– Meena</h6>
+          </div>
+        </div>
+
+        <!-- Review 7 -->
+        <div class="carousel-item">
+          <div style="border: 2px solid #ffc107; border-radius: 15px; padding: 30px 20px; background-color: #fff; 
+                      box-shadow: 0 8px 20px rgba(0,0,0,0.1); text-align:center; transition: transform 0.3s, box-shadow 0.3s;">
+            <p style="font-size: 1.1rem; color: #333; font-style: italic; margin-bottom:10px;">
+              "Affordable rates and smooth ride. Highly recommended."
+            </p>
+            <h6 style="color: #ffc107; font-weight: 600;">– Karthik</h6>
+          </div>
+        </div>
+
+        <!-- Review 8 -->
+        <div class="carousel-item">
+          <div style="border: 2px solid #ffc107; border-radius: 15px; padding: 30px 20px; background-color: #fff; 
+                      box-shadow: 0 8px 20px rgba(0,0,0,0.1); text-align:center; transition: transform 0.3s, box-shadow 0.3s;">
+            <p style="font-size: 1.1rem; color: #333; font-style: italic; margin-bottom:10px;">
+              "Excellent airport transfer service. Will book again."
+            </p>
+            <h6 style="color: #ffc107; font-weight: 600;">– Lakshmi</h6>
+          </div>
+        </div>
+
+        <!-- Review 9 -->
+        <div class="carousel-item">
+          <div style="border: 2px solid #ffc107; border-radius: 15px; padding: 30px 20px; background-color: #fff; 
+                      box-shadow: 0 8px 20px rgba(0,0,0,0.1); text-align:center; transition: transform 0.3s, box-shadow 0.3s;">
+            <p style="font-size: 1.1rem; color: #333; font-style: italic; margin-bottom:10px;">
+              "Safe, reliable and comfortable taxi. Very happy."
+            </p>
+            <h6 style="color: #ffc107; font-weight: 600;">– Suresh</h6>
+          </div>
+        </div>
+
+        <!-- Review 10 -->
+        <div class="carousel-item">
+          <div style="border: 2px solid #ffc107; border-radius: 15px; padding: 30px 20px; background-color: #fff; 
+                      box-shadow: 0 8px 20px rgba(0,0,0,0.1); text-align:center; transition: transform 0.3s, box-shadow 0.3s;">
+            <p style="font-size: 1.1rem; color: #333; font-style: italic; margin-bottom:10px;">
+              "Best one-way taxi service in Namakkal. Loved it!"
+            </p>
+            <h6 style="color: #ffc107; font-weight: 600;">– Anitha</h6>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Carousel Controls -->
+      <button class="carousel-control-prev" type="button" data-bs-target="#reviewsCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" style="background-color:#ffc107; border-radius:50%; width:35px; height:35px;"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#reviewsCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" style="background-color:#ffc107; border-radius:50%; width:35px; height:35px;"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+
+    </div>
+  </div>
+</section>
+
+
+
+<!-- Extended Footer -->
+<footer class="bg-dark text-white pt-5" id="contact">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- Brand -->
+      <div class="col-lg-4 col-md-6">
+        <h4 class="fw-bold">🚕 Urban Wolf Taxi</h4>
+        <p class="mt-3">
+          Your trusted travel partner for one-way, round-trip, airport transfers,
+          and long-distance journeys. Safe, reliable, and affordable taxi services
+          across Namakkal and beyond.
+        </p>
+        <div class="mt-3">
+          <a href="#" class="text-white me-3"><i class="fab fa-facebook fa-lg"></i></a>
+          <a href="#" class="text-white me-3"><i class="fab fa-instagram fa-lg"></i></a>
+          <a href="#" class="text-white me-3"><i class="fab fa-whatsapp fa-lg"></i></a>
+          <a href="#" class="text-white"><i class="fab fa-google fa-lg"></i></a>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div class="col-lg-2 col-md-6">
+        <h5 class="fw-bold">Services</h5>
+        <ul class="list-unstyled mt-3">
+          <li class="mb-2"><a href="Wedding.html" class="text-white">One Way Taxi</a></li>
+          <li class="mb-2"><a href="Family.html" class="text-white">Round Trip</a></li>
+          <li class="mb-2"><a href="Concert.html" class="text-white">Hourly Rental</a></li>
+          <li class="mb-2"><a href="corporate.html" class="text-white">Corporate Booking</a></li>
+          <li><a href="#" class="text-white">Airport Transfer</a></li>
+        </ul>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-lg-2 col-md-6">
+        <h5 class="fw-bold">Quick Links</h5>
+        <ul class="list-unstyled mt-3">
+          <li class="mb-2"><a href="#about" class="text-white">About Us</a></li>
+          <li class="mb-2"><a href="#services" class="text-white">Our Services</a></li>
+          <li class="mb-2"><a href="#reviews" class="text-white">Reviews</a></li>
+          <li class="mb-2"><a href="#" class="text-white">Privacy Policy</a></li>
+          <li><a href="#" class="text-white">Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="col-lg-4 col-md-6">
+        <h5 class="fw-bold">Contact Info</h5>
+        <ul class="list-unstyled mt-3">
+          <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i>Namakkal, Tamil Nadu</li>
+          <li class="mb-2"><i class="fas fa-phone me-2"></i>+91 9751324319</li>
+          <li class="mb-2"><i class="fas fa-envelope me-2"></i>saravanansharmi3396@gmail.com</li>
+          <li><i class="fas fa-clock me-2"></i>24/7 Service Available</li>
+        </ul>
+
+        <!-- Newsletter -->
+        
+      </div>
+
+    </div>
+
+    <hr class="border-secondary my-4">
+
+    <div class="text-center pb-3">
+      <p class="mb-1">© 2026 Urban Wolf Taxi. All Rights Reserved.</p>
+      <small>Designed by @sudharsanwebcreatives 🚕</small>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  window.addEventListener("scroll", function () {
+    const navbar = document.querySelector(".custom-navbar");
+    navbar.classList.toggle("scrolled", window.scrollY > 50);
+  });
+</script>
+
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/919751324319?text=Hi%20I%20want%20to%20book%20a%20Drop%20Taxi" 
+   class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Phone Call Floating Button -->
+<a href="tel:+911234567890" 
+   class="phone-float" aria-label="Call Us" title="Call Now">
+  <i class="fas fa-phone"></i>
+</a>
+
+<style>
+  .whatsapp-float,
+  .phone-float {
+    position: fixed;
+    bottom: 20px;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    z-index: 9999;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    animation: pulse 1.8s infinite;
+  }
+
+  .whatsapp-float {
+    left: 20px;
+    background-color: #25D366;
+    color: #fff;
+  }
+
+  .phone-float {
+    right: 20px;
+    background-color: #0d6efd;
+    color: #fff;
+  }
+
+  .whatsapp-float:hover,
+  .phone-float:hover {
+    transform: scale(1.15);
+    transition: 0.3s;
+    color: #fff;
+  }
+
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(0,0,0,0.4); }
+    70% { box-shadow: 0 0 0 15px rgba(0,0,0,0); }
+    100% { box-shadow: 0 0 0 0 rgba(0,0,0,0); }
+  }
+</style>
+
+</body>
+</html>
